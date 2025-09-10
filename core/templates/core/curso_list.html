@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Lista de Cursos</h2>
+  <a href="{% url 'curso_add' %}">➕ Agregar Curso</a>
+  <ul>
+    {% for curso in object_list %}
+      <li>
+        {{ curso.nombre }} - Duración: {{ curso.duracion }}
+        <a href="{% url 'curso_edit' curso.pk %}">✏️</a>
+        <a href="{% url 'curso_delete' curso.pk %}">🗑️</a>
+      </li>
+    {% empty %}
+      <li>No hay cursos registrados.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>¿Estás seguro de eliminar este registro?</h2>
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit">Sí, eliminar</button>
+    <a href="javascript:history.back()">Cancelar</a>
+  </form>
+{% endblock %}
